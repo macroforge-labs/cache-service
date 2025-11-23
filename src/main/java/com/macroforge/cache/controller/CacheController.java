@@ -3,7 +3,7 @@ package com.macroforge.cache.controller;
 import org.springframework.web.bind.annotation.*;
 import com.macroforge.cache.client.CoreapiClient;
 @RestController
-@RequestMapping("/cache")
+@RequestMapping("/v2")
 public class CacheController {
     private final CoreapiClient coreapiClient;
     public CacheController(CoreapiClient coreapiClient) {
@@ -12,6 +12,6 @@ public class CacheController {
 
     @GetMapping("/{id}")
     public String getCache(@PathVariable String id) {
-        String coreapiData = coreapiClient.fetchCoreapi(id);        return "cache-service data for ID: " + id;
+        String coreapiData = coreapiClient.fetchCoreapi(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
